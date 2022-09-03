@@ -232,3 +232,113 @@ spec:
   revisionHistoryLimit: 10
   progressDeadlineSeconds: 600
 ```
+
+### `make cros`s error
+```
+$ make cross
++++ [0903 11:42:17] Building go targets for darwin/amd64
+    k8s.io/kubernetes/hack/make-rules/helpers/go2make (non-static)
+grep: /proc/meminfo: No such file or directory
+grep: /proc/meminfo: No such file or directory
++++ [0903 11:42:42] Multiple platforms requested and available 32G >= threshold 20G, building platforms in parallel
++++ [0903 11:42:42] Building go targets for {linux/amd64 linux/arm linux/arm64 linux/s390x linux/ppc64le} in parallel (output will appear in a burst when complete):
+    cmd/kube-proxy
+    cmd/kube-apiserver
+    cmd/kube-controller-manager
+    cmd/kubelet
+    cmd/kubeadm
+    cmd/kube-scheduler
+    vendor/k8s.io/component-base/logs/kube-log-runner
+    vendor/k8s.io/kube-aggregator
+    vendor/k8s.io/apiextensions-apiserver
+    cluster/gce/gci/mounter
++++ [0903 11:42:42] linux/amd64: build started
+    k8s.io/kubernetes/cmd/kube-proxy (static)
+    k8s.io/kubernetes/cmd/kube-apiserver (static)
+    k8s.io/kubernetes/cmd/kube-controller-manager (static)
+    k8s.io/kubernetes/cmd/kubelet (non-static)
+    k8s.io/kubernetes/cmd/kubeadm (static)
+    k8s.io/kubernetes/cmd/kube-scheduler (static)
+    k8s.io/component-base/logs/kube-log-runner (static)
+    k8s.io/kube-aggregator (non-static)
+    k8s.io/apiextensions-apiserver (non-static)
+    k8s.io/kubernetes/cluster/gce/gci/mounter (non-static)
+# runtime/cgo
+cgo: C compiler "x86_64-linux-gnu-gcc" not found: exec: "x86_64-linux-gnu-gcc": executable file not found in $PATH
+!!! [0903 11:50:47] Call tree:
+!!! [0903 11:50:47]  1: /Users/sunil/k8s/scheduler-extender/kubernetes/hack/lib/golang.sh:762 kube::golang::build_some_binaries(...)
+!!! [0903 11:50:47]  2: /Users/sunil/k8s/scheduler-extender/kubernetes/hack/lib/golang.sh:901 kube::golang::build_binaries_for_platform(...)
+!!! [0903 11:50:47]  3: hack/make-rules/build.sh:27 kube::golang::build_binaries(...)
++++ [0903 11:42:42] linux/arm: build started
+    k8s.io/kubernetes/cmd/kube-proxy (static)
+    k8s.io/kubernetes/cmd/kube-apiserver (static)
+    k8s.io/kubernetes/cmd/kube-controller-manager (static)
+    k8s.io/kubernetes/cmd/kubelet (non-static)
+    k8s.io/kubernetes/cmd/kubeadm (static)
+    k8s.io/kubernetes/cmd/kube-scheduler (static)
+    k8s.io/component-base/logs/kube-log-runner (static)
+    k8s.io/kube-aggregator (non-static)
+    k8s.io/apiextensions-apiserver (non-static)
+    k8s.io/kubernetes/cluster/gce/gci/mounter (non-static)
+# runtime/cgo
+cgo: C compiler "arm-linux-gnueabihf-gcc" not found: exec: "arm-linux-gnueabihf-gcc": executable file not found in $PATH
+!!! [0903 11:50:47] Call tree:
+!!! [0903 11:50:47]  1: /Users/sunil/k8s/scheduler-extender/kubernetes/hack/lib/golang.sh:762 kube::golang::build_some_binaries(...)
+!!! [0903 11:50:47]  2: /Users/sunil/k8s/scheduler-extender/kubernetes/hack/lib/golang.sh:901 kube::golang::build_binaries_for_platform(...)
+!!! [0903 11:50:47]  3: hack/make-rules/build.sh:27 kube::golang::build_binaries(...)
++++ [0903 11:42:42] linux/arm64: build started
+    k8s.io/kubernetes/cmd/kube-proxy (static)
+    k8s.io/kubernetes/cmd/kube-apiserver (static)
+    k8s.io/kubernetes/cmd/kube-controller-manager (static)
+    k8s.io/kubernetes/cmd/kubelet (non-static)
+    k8s.io/kubernetes/cmd/kubeadm (static)
+    k8s.io/kubernetes/cmd/kube-scheduler (static)
+    k8s.io/component-base/logs/kube-log-runner (static)
+    k8s.io/kube-aggregator (non-static)
+    k8s.io/apiextensions-apiserver (non-static)
+    k8s.io/kubernetes/cluster/gce/gci/mounter (non-static)
+# runtime/cgo
+cgo: C compiler "aarch64-linux-gnu-gcc" not found: exec: "aarch64-linux-gnu-gcc": executable file not found in $PATH
+!!! [0903 11:50:47] Call tree:
+!!! [0903 11:50:47]  1: /Users/sunil/k8s/scheduler-extender/kubernetes/hack/lib/golang.sh:762 kube::golang::build_some_binaries(...)
+!!! [0903 11:50:47]  2: /Users/sunil/k8s/scheduler-extender/kubernetes/hack/lib/golang.sh:901 kube::golang::build_binaries_for_platform(...)
+!!! [0903 11:50:47]  3: hack/make-rules/build.sh:27 kube::golang::build_binaries(...)
++++ [0903 11:42:42] linux/s390x: build started
+    k8s.io/kubernetes/cmd/kube-proxy (static)
+    k8s.io/kubernetes/cmd/kube-apiserver (static)
+    k8s.io/kubernetes/cmd/kube-controller-manager (static)
+    k8s.io/kubernetes/cmd/kubelet (non-static)
+    k8s.io/kubernetes/cmd/kubeadm (static)
+    k8s.io/kubernetes/cmd/kube-scheduler (static)
+    k8s.io/component-base/logs/kube-log-runner (static)
+    k8s.io/kube-aggregator (non-static)
+    k8s.io/apiextensions-apiserver (non-static)
+    k8s.io/kubernetes/cluster/gce/gci/mounter (non-static)
+# runtime/cgo
+cgo: C compiler "s390x-linux-gnu-gcc" not found: exec: "s390x-linux-gnu-gcc": executable file not found in $PATH
+!!! [0903 11:50:47] Call tree:
+!!! [0903 11:50:47]  1: /Users/sunil/k8s/scheduler-extender/kubernetes/hack/lib/golang.sh:762 kube::golang::build_some_binaries(...)
+!!! [0903 11:50:47]  2: /Users/sunil/k8s/scheduler-extender/kubernetes/hack/lib/golang.sh:901 kube::golang::build_binaries_for_platform(...)
+!!! [0903 11:50:47]  3: hack/make-rules/build.sh:27 kube::golang::build_binaries(...)
++++ [0903 11:42:42] linux/ppc64le: build started
+    k8s.io/kubernetes/cmd/kube-proxy (static)
+    k8s.io/kubernetes/cmd/kube-apiserver (static)
+    k8s.io/kubernetes/cmd/kube-controller-manager (static)
+    k8s.io/kubernetes/cmd/kubelet (non-static)
+    k8s.io/kubernetes/cmd/kubeadm (static)
+    k8s.io/kubernetes/cmd/kube-scheduler (static)
+    k8s.io/component-base/logs/kube-log-runner (static)
+    k8s.io/kube-aggregator (non-static)
+    k8s.io/apiextensions-apiserver (non-static)
+    k8s.io/kubernetes/cluster/gce/gci/mounter (non-static)
+# runtime/cgo
+cgo: C compiler "powerpc64le-linux-gnu-gcc" not found: exec: "powerpc64le-linux-gnu-gcc": executable file not found in $PATH
+!!! [0903 11:50:47] Call tree:
+!!! [0903 11:50:47]  1: /Users/sunil/k8s/scheduler-extender/kubernetes/hack/lib/golang.sh:762 kube::golang::build_some_binaries(...)
+!!! [0903 11:50:47]  2: /Users/sunil/k8s/scheduler-extender/kubernetes/hack/lib/golang.sh:901 kube::golang::build_binaries_for_platform(...)
+!!! [0903 11:50:47]  3: hack/make-rules/build.sh:27 kube::golang::build_binaries(...)
+!!! [0903 11:50:47] Call tree:
+!!! [0903 11:50:47]  1: hack/make-rules/build.sh:27 kube::golang::build_binaries(...)
+make[1]: *** [all] Error 1
+make: *** [cross] Error 1
+```
