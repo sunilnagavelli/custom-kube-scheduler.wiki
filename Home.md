@@ -233,7 +233,7 @@ spec:
   progressDeadlineSeconds: 600
 ```
 
-### `make cros`s error
+### `make cross` error
 ```
 $ make cross
 +++ [0903 11:42:17] Building go targets for darwin/amd64
