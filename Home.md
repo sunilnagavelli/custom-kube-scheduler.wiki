@@ -1,5 +1,4 @@
-## Documentation - [Configure Multiple Schedulers
-](https://kubernetes.io/docs/tasks/extend-kubernetes/configure-multiple-schedulers/)
+## Documentation - [Configure Multiple Schedulers](https://kubernetes.io/docs/tasks/extend-kubernetes/configure-multiple-schedulers/)
 
 ## Deployment config 
 ```
